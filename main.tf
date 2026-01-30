@@ -13,6 +13,6 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "rg" {
-name = "mynewrg:
+name = "mynewrg"
 location = "east us"
 }
