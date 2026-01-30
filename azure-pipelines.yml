@@ -1,0 +1,42 @@
+name: Github-pipeline
+
+trigger: none
+
+pool: My Pool
+
+jobs:
+- job: Terraformjob
+  displayName: Terraform job
+  steps:
+  - task: TerraformInstaller@1
+    displayName: Terraform install
+    inputs:
+      terraformVersion: 'latest'
+  
+  - task: TerraformTask@5
+    displayName: Terraform init
+    inputs:
+      provider: 'azurerm'
+      command: 'init'
+      workingDirectory: '$(System.DefaultWorkingDirectory)/'
+      backendServiceArm: 'mysc'
+      backendAzureRmResourceGroupName: 'sandeep-rg'
+      backendAzureRmStorageAccountName: 'sandeepstg'
+      backendAzureRmContainerName: 'mycontainer'
+      backendAzureRmKey: 'terraform.tfstate'
+
+  - task: TerraformTask@5
+    displayName: Terraform plan
+    inputs:
+      provider: 'azurerm'
+      command: 'plan'
+      workingDirectory: '$(System.DefaultWorkingDirectory)/'
+      environmentServiceNameAzureRM: 'mysc'
+
+  - task: TerraformTask@5
+    displayName: Terraform apply
+    inputs:
+      provider: 'azurerm'
+      command: 'apply'
+      workingDirectory: '$(System.DefaultWorkingDirectory)/'
+      environmentServiceNameAzureRM: 'mysc'
